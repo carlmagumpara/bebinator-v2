@@ -1,23 +1,28 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # dependencies
-/node_modules
-/.pnp
-.pnp.js
+node_modules/
 
-# testing
-/coverage
+# build output
+dist/
+.vite/
 
-# production
-/build
+# tests
+coverage/
 
-# misc
-.DS_Store
+# local env files
 .env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*.local
 
+# logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# OS / editor files
+.DS_Store
+*.swp
+
+# agent scratch folders (not deliverables)
+_plans/
+_docs/
+_runbooks/
+_tmp/
