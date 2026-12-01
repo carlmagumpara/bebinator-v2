@@ -1,6 +1,6 @@
 # Bebinator
 
-> Credits: this project is based on the original work by **Little Things PH**. All credit goes to the original owner.
+> Credits: this project is based on the original work by [**Little Things PH**](https://www.facebook.com/littlethingsph). All credit goes to the original owner.
 
 A layered avatar maker. Pick a different outfit, face, hat and accessory for
 each of the 20 character layers, recolor hair and clothing, then download the
@@ -55,8 +55,8 @@ Open the URL printed by Vite (usually http://localhost:5173).
   preset swatches, a custom color picker and a reset button in their header.
 
 Buttons: **DOWNLOAD PNG** downloads `doll.png`, **CLEAR** resets to the base body and
-restores original colors, and **RANDOM** picks a new combination while keeping
-your chosen colors.
+restores original colors, and **RANDOM** picks a new combination and generates a
+new random color for every recolorable layer.
 
 Recoloring targets the main (red) hue of each layer: black outlines and white
 highlights stay unchanged, and accent pixels in other hues keep their color.

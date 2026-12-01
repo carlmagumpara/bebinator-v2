@@ -95,6 +95,28 @@ export function hslToRgb(hue, saturation, lightness) {
   }
 }
 
+export function rgbToHex({ r, g, b }) {
+  return `#${[r, g, b]
+    .map((channel) => clamp(Math.round(channel), 0, 255).toString(16).padStart(2, '0'))
+    .join('')}`
+}
+
+/** Pick a vivid random colour for every layer that supports recolouring. */
+export function randomColors() {
+  return Object.fromEntries(
+    RECOLORABLE_CATEGORIES.map((name) => [
+      name,
+      rgbToHex(
+        hslToRgb(
+          Math.random() * 360,
+          0.6 + Math.random() * 0.25,
+          0.35 + Math.random() * 0.2,
+        ),
+      ),
+    ]),
+  )
+}
+
 /** Shortest distance between two hues on the colour wheel. */
 export function hueDistance(a, b) {
   const distance = Math.abs(a - b) % 360

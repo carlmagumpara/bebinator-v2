@@ -59,6 +59,20 @@ describe('Bebinator', () => {
     expect(reset).toBeDisabled()
   })
 
+  it('generates random colors when randomizing the avatar', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    const reset = screen.getByRole('button', { name: 'Reset hat color' })
+    expect(reset).toBeDisabled()
+
+    await user.click(screen.getByRole('button', { name: 'RANDOM' }))
+
+    expect(reset).toBeEnabled()
+    expect(screen.getByRole('button', { name: 'Reset fringe color' })).toBeEnabled()
+    expect(screen.queryByRole('button', { name: 'Reset base color' })).not.toBeInTheDocument()
+  })
+
   it('restores original colors when cleared', async () => {
     const user = userEvent.setup()
     render(<App />)

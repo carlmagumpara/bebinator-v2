@@ -8,7 +8,7 @@ import {
   downloadAvatar,
   randomSelections,
 } from './lib/doll.js'
-import { isRecolorable } from './lib/recolor.js'
+import { isRecolorable, randomColors } from './lib/recolor.js'
 
 export default function App() {
   const [selections, setSelections] = useState(randomSelections)
@@ -38,6 +38,7 @@ export default function App() {
 
   const handleRandom = () => {
     setSelections(randomSelections())
+    setColors(randomColors())
     setStatus('')
   }
 

@@ -3,7 +3,9 @@ import {
   hexToRgb,
   hueDistance,
   isRecolorable,
+  randomColors,
   remapColor,
+  rgbToHex,
   rgbToHsl,
 } from './recolor.js'
 
@@ -35,6 +37,30 @@ describe('recolour helpers', () => {
     expect(rgbToHsl(shade.r, shade.g, shade.b)[2]).toBeLessThan(
       rgbToHsl(base.r, base.g, base.b)[2],
     )
+  })
+
+  it('generates a valid random hex colour for every recolorable layer', () => {
+    const colors = randomColors()
+
+    expect(Object.keys(colors).sort()).toEqual(
+      [
+        'bottom',
+        'cape',
+        'dress',
+        'fringe',
+        'hat',
+        'scarf',
+        'topa',
+        'topb',
+      ].sort(),
+    )
+    Object.values(colors).forEach((hex) => {
+      expect(hex).toMatch(/^#[0-9a-f]{6}$/)
+    })
+  })
+
+  it('formats RGB channels as a six-digit hex colour', () => {
+    expect(rgbToHex({ r: 0, g: 185, b: 255 })).toBe('#00b9ff')
   })
 
   it('only marks the intended layers as recolorable', () => {
