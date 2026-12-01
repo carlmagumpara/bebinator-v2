@@ -1,5 +1,7 @@
 # Bebinator
 
+> Credits: this project is based on the original work by **Little Things PH**. All credit goes to the original owner.
+
 A layered avatar maker. Pick a different outfit, face, hat and accessory for
 each of the 20 character layers, recolor hair and clothing, then download the
 result as a PNG.
